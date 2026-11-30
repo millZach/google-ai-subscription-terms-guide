@@ -28,6 +28,8 @@
   li { font-size: 24.5px; line-height: 1.28; padding-left: 30px; position: relative; }
   li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
   li .note { color: #8b97a8; }
+  li .note code { color: #b7c2d0; }
+  li b { color: #fff; }
   code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 23px; background: rgba(255,255,255,0.07); padding: 1px 7px; border-radius: 6px; }
   .ban { border-color: #7a2630; } .ban .big { color: #ff5a5f; } .ban li::before { content: "✕"; color: #ff5a5f; }
   .risk { border-color: #7a5a1c; } .risk .big { color: #ffb02e; } .risk li::before { content: "!"; color: #ffb02e; left: 6px; }
@@ -60,7 +62,7 @@
     <div class="tier risk">
       <div class="label"><div class="big">RISKY</div><div class="small">"Not supported" or reported bans</div></div>
       <ul>
-        <li>An app that wraps <code>agy -p</code> in its own agent loop</li>
+        <li>Another agent or app driving Gemini for you <span class="note">(<code>agy -p</code> loops, Claude/Codex delegating via MCP)</span></li>
         <li>Two paid accounts signed in on one machine</li>
         <li>Running near your limits 24/7 <span class="note">(thresholds aren't published)</span></li>
         <li>A VPN to get a plan your country doesn't offer</li>
@@ -71,10 +73,10 @@
       <div class="label"><div class="big">SAFE</div><div class="small">Documented as allowed</div></div>
       <ul>
         <li>Official Antigravity app, IDE & CLI</li>
-        <li>Any ACP editor launching <code>agy acp</code> with your own login <span class="note">(Zed, JetBrains)</span></li>
+        <li>An ACP editor running <code>agy acp</code> that <b>you</b> type into <span class="note">(Zed, JetBrains)</span></li>
         <li><code>agy -p</code> in your own scripts & CI, one account</li>
         <li>Parallel agents, subagents & scheduled tasks on one account</li>
-        <li>Third-party agents with a Gemini API key</li>
+        <li>Third-party agents & delegation with a Gemini API key</li>
       </ul>
     </div>
   </div>
