@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    background: radial-gradient(1200px 700px at 85% -10%, #10233a 0%, transparent 60%), #070b12;
+    color: #e8edf5;
+    font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    padding: 52px 56px 40px;
+    display: flex; flex-direction: column;
+  }
+  .mono { font-family: "Cascadia Mono", "Consolas", monospace; }
+  .kicker { font-size: 17px; letter-spacing: 2.5px; color: #6fc3ff; text-transform: uppercase; }
+  h1 { font-size: 64px; line-height: 1.02; font-weight: 800; letter-spacing: -1.5px; margin-top: 14px; }
+  .sub { font-size: 23px; color: #9aa7b8; margin-top: 14px; line-height: 1.35; }
+  .tiers { margin-top: 26px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .tier {
+    display: grid; grid-template-columns: 196px 1fr; border-radius: 18px;
+    background: #0f1622; border: 1.5px solid; overflow: hidden;
+  }
+  .label { padding: 22px 0 0 24px; border-right: 1.5px solid rgba(255,255,255,0.06); }
+  .label .big { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+  .label .small { font-size: 15px; color: #8b97a8; margin-top: 10px; line-height: 1.3; padding-right: 14px; }
+  ul { list-style: none; padding: 22px 26px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  li { font-size: 24.5px; line-height: 1.28; padding-left: 30px; position: relative; }
+  li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+  li .note { color: #8b97a8; }
+  code { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 23px; background: rgba(255,255,255,0.07); padding: 1px 7px; border-radius: 6px; }
+  .ban { border-color: #7a2630; } .ban .big { color: #ff5a5f; } .ban li::before { content: "✕"; color: #ff5a5f; }
+  .risk { border-color: #7a5a1c; } .risk .big { color: #ffb02e; } .risk li::before { content: "!"; color: #ffb02e; left: 6px; }
+  .safe { border-color: #1d6b4b; } .safe .big { color: #2fd187; } .safe li::before { content: "✓"; color: #2fd187; }
+  .hit {
+    margin-top: auto; border-radius: 14px; background: #121b2a; border: 1.5px solid #26344a;
+    padding: 16px 24px; font-size: 21px; line-height: 1.38; color: #c9d3e0;
+  }
+  .hit b { color: #fff; }
+  .foot { margin-top: 16px; display: flex; justify-content: space-between; font-size: 15px; color: #6b7789; }
+</style>
+</head>
+<body>
+  <div class="kicker mono">Google AI Pro / Ultra · Terms check · Nov 29, 2026</div>
+  <h1>Google AI sub + coding agents: what gets you banned</h1>
+  <div class="sub">Every line comes from Google's terms, the Antigravity FAQ, or Google's own enforcement replies.</div>
+
+  <div class="tiers">
+    <div class="tier ban">
+      <div class="label"><div class="big">BANNED</div><div class="small">Breach of terms</div></div>
+      <ul>
+        <li>Your subscription login inside a third-party agent <span class="note">(OpenCode, OpenClaw, Claude Code via proxy)</span></li>
+        <li>Pulling out the OAuth token to use in your own client</li>
+        <li>Pooling accounts to dodge limits, or reselling quota</li>
+        <li>Using outputs to train machine-learning models</li>
+        <li>Jailbreaking outside Google's safety & bug programs</li>
+      </ul>
+    </div>
+
+    <div class="tier risk">
+      <div class="label"><div class="big">RISKY</div><div class="small">"Not supported" or reported bans</div></div>
+      <ul>
+        <li>An app that wraps <code>agy -p</code> in its own agent loop</li>
+        <li>Two paid accounts signed in on one machine</li>
+        <li>Running near your limits 24/7 <span class="note">(thresholds aren't published)</span></li>
+        <li>A VPN to get a plan your country doesn't offer</li>
+      </ul>
+    </div>
+
+    <div class="tier safe">
+      <div class="label"><div class="big">SAFE</div><div class="small">Documented as allowed</div></div>
+      <ul>
+        <li>Official Antigravity app, IDE & CLI</li>
+        <li>Any ACP editor launching <code>agy acp</code> with your own login <span class="note">(Zed, JetBrains)</span></li>
+        <li><code>agy -p</code> in your own scripts & CI, one account</li>
+        <li>Parallel agents, subagents & scheduled tasks on one account</li>
+        <li>Third-party agents with a Gemini API key</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hit"><b>If you get hit:</b> a harness violation blocks Antigravity only, with one automated appeal (48–72h). A second violation is permanent. Content and multi-account flags can disable your <b>whole Google account</b>.</div>
+
+  <div class="foot mono"><span>Sources: Google ToS · Antigravity Terms §6 + FAQ · Gen AI Prohibited Use Policy · Not legal advice</span><span>@ZryMiller</span></div>
+</body>
+</html>
